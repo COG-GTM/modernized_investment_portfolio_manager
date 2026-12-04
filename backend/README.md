@@ -77,7 +77,7 @@ Account numbers must:
 
 1. Navigate to the project directory:
 ```bash
-cd portfolio_backend
+cd backend
 ```
 
 2. Install dependencies using Poetry:
