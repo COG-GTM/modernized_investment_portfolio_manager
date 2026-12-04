@@ -30,7 +30,7 @@ Modernized version of the COBOL Legacy Benchmark Suite (CLBS), a production-grad
 
 4. **Setup database** (from the `backend` directory)
    ```bash
-   poetry run ./setup_database.sh
+   poetry run bash ./setup_database.sh
    ```
    This script will:
    - Run Alembic migrations to create the database schema
@@ -57,6 +57,6 @@ Modernized version of the COBOL Legacy Benchmark Suite (CLBS), a production-grad
 ### Database Management
 
 **Quick database commands** (run from the `backend` directory):
-- Fresh setup: `poetry run ./setup_database.sh`
+- Fresh setup: `poetry run bash ./setup_database.sh`
 - Manual seeding: `poetry run python seed_database.py`
 - Verify data: `poetry run python verify_persistence.py`
