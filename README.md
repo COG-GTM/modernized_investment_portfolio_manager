@@ -5,7 +5,7 @@ Modernized version of the COBOL Legacy Benchmark Suite (CLBS), a production-grad
 
 ### Prerequisites
 - Node.js 20.19+ (20.x) or 22.12+ and npm (required by Vite 7: `^20.19.0 || >=22.12.0`)
-- Python 3.12+ and [Poetry](https://python-poetry.org/docs/#installation)
+- Python 3.12 or 3.13 and [Poetry](https://python-poetry.org/docs/#installation) (`backend/poetry.lock` pins `psycopg-binary==3.2.9`, which provides wheels up to Python 3.13)
 - Git
 
 ### Installation

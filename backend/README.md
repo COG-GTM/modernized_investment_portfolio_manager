@@ -70,7 +70,7 @@ Account numbers must:
 ## Getting Started
 
 ### Prerequisites
-- Python 3.12+
+- Python 3.12 or 3.13
 - Poetry (for dependency management)
 
 ### Installation
