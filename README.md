@@ -4,7 +4,7 @@ Modernized version of the COBOL Legacy Benchmark Suite (CLBS), a production-grad
 ## Setup Instructions
 
 ### Prerequisites
-- Node.js 20.19+ or 22.12+ and npm (required by Vite 7)
+- Node.js 20.19+ (20.x) or 22.12+ and npm (required by Vite 7: `^20.19.0 || >=22.12.0`)
 - Python 3.12+ and [Poetry](https://python-poetry.org/docs/#installation)
 - Git
 
