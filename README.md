@@ -4,8 +4,8 @@ Modernized version of the COBOL Legacy Benchmark Suite (CLBS), a production-grad
 ## Setup Instructions
 
 ### Prerequisites
-- Node.js and npm
-- Python 3.12+ with pip
+- Node.js 20.19+ (20.x) or 22.12+ and npm (required by Vite 7: `^20.19.0 || >=22.12.0`)
+- Python 3.12 or 3.13 and [Poetry](https://python-poetry.org/docs/#installation) (`backend/poetry.lock` pins `psycopg-binary==3.2.9`, which provides wheels up to Python 3.13)
 - Git
 
 ### Installation
@@ -24,13 +24,13 @@ Modernized version of the COBOL Legacy Benchmark Suite (CLBS), a production-grad
 3. **Install backend dependencies**
    ```bash
    cd backend
-   pip install -r requirements.txt
+   poetry install
    ```
+   > **Note:** Use Poetry (`backend/pyproject.toml` / `backend/poetry.lock`) rather than `pip install -r requirements.txt`. `backend/requirements.txt` pins `fastapi==0.68.0` and `pydantic==1.10.12`, which fail to import on Python 3.12.4+.
 
-4. **Setup database (maintain dependencies)**
+4. **Setup database** (from the `backend` directory)
    ```bash
-   cd backend
-   ./setup_database.sh
+   poetry run bash ./setup_database.sh
    ```
    This script will:
    - Run Alembic migrations to create the database schema
@@ -39,13 +39,12 @@ Modernized version of the COBOL Legacy Benchmark Suite (CLBS), a production-grad
 
 ### Running the Application
 
-1. **Start the backend server**
+1. **Start the backend server** (from the `backend` directory)
    ```bash
-   cd backend
-   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+   poetry run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
    ```
 
-2. **Start the frontend development server**
+2. **Start the frontend development server** (in a separate terminal, from the repository root)
    ```bash
    npm run dev
    ```
@@ -57,7 +56,7 @@ Modernized version of the COBOL Legacy Benchmark Suite (CLBS), a production-grad
 
 ### Database Management
 
-**Quick database commands:**
-- Fresh setup: `./setup_database.sh`
-- Manual seeding: `python seed_database.py`
-- Verify data: `python verify_persistence.py`
+**Quick database commands** (run from the `backend` directory):
+- Fresh setup: `poetry run bash ./setup_database.sh`
+- Manual seeding: `poetry run python seed_database.py`
+- Verify data: `poetry run python verify_persistence.py`

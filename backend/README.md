@@ -70,14 +70,14 @@ Account numbers must:
 ## Getting Started
 
 ### Prerequisites
-- Python 3.12+
+- Python 3.12 or 3.13
 - Poetry (for dependency management)
 
 ### Installation
 
 1. Navigate to the project directory:
 ```bash
-cd portfolio_backend
+cd backend
 ```
 
 2. Install dependencies using Poetry:
