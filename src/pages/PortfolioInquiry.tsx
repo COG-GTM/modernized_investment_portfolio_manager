@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ROUTES } from '../types/routes';
 import { Container, PageHeader, Card, Button, PositionCard, PortfolioSummary, Alert } from '../components';
 import { AccountInput } from '../components/AccountInput';
-import { accountFormSchema, type AccountFormData, type PortfolioSummary as PortfolioSummaryType } from '../types/account';
+import { accountFormSchema, type AccountFormData, type PortfolioSummary as PortfolioSummaryType, type PortfolioHolding } from '../types/account';
 import { fetchPortfolio, ApiError } from '../services/api';
 
 export default function PortfolioInquiry() {
@@ -80,7 +80,7 @@ export default function PortfolioInquiry() {
                   totalGainLoss: portfolioData.totalGainLoss,
                   totalGainLossPercent: portfolioData.totalGainLossPercent,
                   currency: 'USD',
-                  positions: portfolioData.holdings.map((holding: any) => ({
+                  positions: portfolioData.holdings.map((holding: PortfolioHolding) => ({
                     portfolioId: `PF-${portfolioData.accountNumber}`,
                     investmentId: `INV-${holding.symbol}-001`,
                     symbol: holding.symbol,
@@ -103,7 +103,7 @@ export default function PortfolioInquiry() {
               <div className="space-y-4 animate-fade-in" style={{ animationDelay: '100ms' }}>
                 <h3 className="text-xl font-semibold">Holdings</h3>
                 <div className="grid gap-4">
-                  {portfolioData.holdings.map((holding: any, index: number) => (
+                  {portfolioData.holdings.map((holding: PortfolioHolding, index: number) => (
                     <PositionCard
                       key={holding.symbol}
                       position={{
