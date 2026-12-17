@@ -40,7 +40,7 @@ export async function fetchPortfolio(accountNumber: string): Promise<PortfolioSu
 
 export async function fetchTransactions(accountNumber: string): Promise<{
   accountNumber: string;
-  transactions: any[];
+  transactions: unknown[];
   message: string;
 }> {
   try {

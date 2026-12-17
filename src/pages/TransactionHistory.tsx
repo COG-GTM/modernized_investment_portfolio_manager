@@ -9,7 +9,7 @@ export default function TransactionHistory() {
   const [error, setError] = useState<string | null>(null);
   const [transactionData, setTransactionData] = useState<{
     accountNumber: string;
-    transactions: any[];
+    transactions: unknown[];
     message: string;
   } | null>(null);
   const location = useLocation();
